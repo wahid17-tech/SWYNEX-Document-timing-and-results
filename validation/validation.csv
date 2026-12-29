@@ -1,0 +1,8 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Combinational assert (reset=0 enable=1 input_a=1 input_b=1),y=1 immediately without clock,y=1,PASS,outputs/simulation_log.txt case T08
+T02,Reset dominance timing (reset asserted any time),y=0 immediately dominant,y=0,PASS,outputs/simulation_log.txt directed reset_dominant
+T03,Enable-off timing (enable=0),y=0,y=0,PASS,outputs/simulation_log.txt directed enable_off
+T04,Exhaustive truth table (16 combinations),16/16 match,16/16 match,PASS,outputs/simulation_log.txt; outputs/simulation_results.csv
+T05,Registered latency (inputs then rising edge),y_reg=1 after edge (1-cycle latency),y_reg=1 after clock edge,PASS,outputs/simulation_log.txt registered wrapper
+T06,Async reset timing (reset between edges),y_reg=0 immediately no clock needed,y_reg=0 immediately,PASS,outputs/simulation_log.txt registered wrapper
+T07,Total simulation checks,23/23 PASS,23/23 PASS,PASS,outputs/simulation_log.txt final line
